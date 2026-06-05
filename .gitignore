@@ -1,0 +1,14 @@
+# Ignore the virtual environment
+venv/
+.venv/
+Env/
+
+# Ignore private environment variables containing API keys
+.env
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+
+# Ignore local vector database records (others will generate their own)
+vector_db/

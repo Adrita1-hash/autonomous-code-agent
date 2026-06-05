@@ -1,0 +1,55 @@
+Rule: Python 3 Type Hinting
+Always use explicit type hints for function arguments and return values to ensure type safety and code readability.
+Example:
+def calculate_total(price: float, tax: float) -> float:
+    return price + (price * tax)
+
+Rule: Modern Print Function
+In Python 3, print is a built-in function, not a statement. It requires parentheses surrounding the arguments.
+Example:
+print("Hello World")
+
+Rule: String Formatting
+Always prefer f-strings (formatted string literals) over older % formatting or .format() methods for combining variables into strings.
+Example:
+name = "Agent"
+print(f"Hello, {name}")
+
+
+Rule: Upgrading xrange to range
+In Python 2, xrange() was used for memory-efficient looping, while range() created an actual list in memory. In Python 3, xrange() has been completely removed, and the standard range() function now behaves exactly like the old xrange() by returning a lazy iterable sequence object.
+Example:
+# Legacy
+for i in xrange(10): pass
+# Modern Python 3
+for i in range(10): pass
+
+Rule: Dictionary Iteration Methods
+Python 2 dictionary methods like .iteritems(), .iterkeys(), and .itervalues() have been removed in Python 3. You must replace them with their standard counterparts: .items(), .keys(), and .values(), which now return dynamic, memory-efficient dictionary views instead of full lists.
+Example:
+# Legacy
+for k, v in my_dict.iteritems(): pass
+# Modern Python 3
+for k, v in my_dict.items(): pass
+
+Rule: Modern Exception Handling Syntax
+Python 3 strictly enforces the use of the 'as' keyword for catching exceptions instead of the old comma-separated syntax. Using a comma to assign an exception to a variable will result in a SyntaxError in modern environments.
+Example:
+# Legacy
+try:
+    Result = 1 / 0
+except ZeroDivisionError, e:
+    Print(e)
+# Modern Python 3
+try:
+    Result = 1 / 0
+except ZeroDivisionError as e:
+    Print(e)
+
+Rule: Integer Division Operators
+In Python 2, dividing two integers using a single slash resulted in floor division (truncating the decimal). In Python 3, a single slash (/) always performs true float division. If truncating floor division is required, you must explicitly use the double slash (//) operator.
+Example:
+# Legacy (intended integer truncation)
+average = total_sum / count
+# Modern Python 3
+average = total_sum // count

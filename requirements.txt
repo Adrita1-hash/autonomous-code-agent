@@ -1,0 +1,8 @@
+langgraph
+langchain
+langchain-community
+langchain-groq
+chromadb
+streamlit
+python-dotenv
+pypdf
